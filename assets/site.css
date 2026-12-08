@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Golden Cake House — Shared Interactive & Theme Enhancements
+   Works cleanly alongside the compiled Tailwind v4 styles on both HTTP & file://
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+section[id],
+div[id="location"] {
+  scroll-margin-top: 96px;
+}
+
+/* Light-mode border & surface polish */
+html.light .border-white\/10 {
+  border-color: var(--border);
+}
+
+html.light .bg-background\/40 {
+  background-color: color-mix(in oklab, var(--background) 85%, transparent);
+}
+
+html.light #top .aspect-\[4\/5\] .glass.text-primary {
+  background: rgba(12, 8, 5, 0.82);
+  color: #f9c635;
+  border-color: rgba(249, 198, 53, 0.38);
+}
+
+/* Crisp scrolled header & drawers so underlying text never bleeds through */
+header.glass {
+  background: color-mix(in oklab, var(--background) 93%, transparent) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+aside[data-gch-cart-drawer] {
+  z-index: 70;
+  background: var(--card) !important;
+  background: color-mix(in oklab, var(--card) 97%, transparent) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Clear form input borders in both dark and light mode */
+#contact form input,
+#contact form textarea,
+#gch-checkout-form input,
+#gch-checkout-form textarea,
+footer form[data-gch-newsletter] input {
+  border-color: color-mix(in oklab, var(--gold) 28%, transparent);
+}
+
+#contact form input:focus,
+#contact form textarea:focus,
+#gch-checkout-form input:focus,
+#gch-checkout-form textarea:focus,
+footer form[data-gch-newsletter] input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+/* Active navigation indicator */
+header nav a.gch-nav-active {
+  color: var(--primary);
+}
+
+header nav a.gch-nav-active::after {
+  width: 100%;
+}
+
+/* Cart badge on header Cart button */
+.gch-cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: var(--gradient-gold);
+  color: #030303;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: var(--shadow-gold);
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.gch-cart-badge[hidden] {
+  display: none;
+}
+
+/* Mobile Navigation Drawer */
+.gch-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.gch-mobile-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gch-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  width: min(86vw, 340px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--card) !important;
+  background: color-mix(in oklab, var(--card) 98%, transparent) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-left: 1px solid color-mix(in oklab, var(--gold) 28%, transparent);
+}
+
+.gch-mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* Cart Drawer open state helpers (independent of Tailwind utility order) */
+aside[data-gch-cart-drawer].is-open {
+  transform: translateX(0);
+}
+
+.gch-cart-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Interactive quantity stepper on menu cards */
+.gch-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  background: var(--gradient-gold);
+  color: #030303;
+  box-shadow: var(--shadow-gold);
+  flex-shrink: 0;
+}
+
+.gch-qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.1);
+  color: #030303;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+
+.gch-qty-btn:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.gch-qty-btn:active {
+  transform: scale(0.92);
+}
+
+.gch-qty-value {
+  min-width: 22px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dual-price variant selector (e.g., Pizzas) */
+.gch-variant-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.65rem;
+}
+
+.gch-variant-btn {
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid color-mix(in oklab, var(--gold) 28%, transparent);
+  background: color-mix(in oklab, var(--card) 75%, transparent);
+  color: var(--foreground);
+  opacity: 0.78;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gch-variant-btn:hover {
+  opacity: 1;
+  border-color: var(--primary);
+}
+
+.gch-variant-btn.is-active {
+  background: var(--gradient-gold);
+  color: #030303;
+  border-color: transparent;
+  opacity: 1;
+}
+
+/* Toast notifications */
+.gch-toast-stack {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(92vw, 400px);
+  pointer-events: none;
+}
+
+.gch-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--card) 94%, transparent);
+  color: var(--foreground);
+  border: 1px solid color-mix(in oklab, var(--gold) 35%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card), 0 0 24px color-mix(in oklab, var(--gold) 18%, transparent);
+  font-size: 0.85rem;
+  animation: gch-toast-in 0.25s ease-out both;
+}
+
+.gch-toast[data-type="error"] {
+  border-color: color-mix(in oklab, var(--destructive) 65%, transparent);
+}
+
+.gch-toast-action {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: var(--gradient-gold);
+  color: #030303;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@keyframes gch-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Carousel drag feedback, snap, pagination dots & card sheen */
+[data-gch-carousel] {
+  scroll-snap-type: x proximity;
+}
+
+[data-gch-carousel] > * {
+  scroll-snap-align: start;
+}
+
+[data-gch-carousel].is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+[data-gch-carousel].is-dragging a,
+[data-gch-carousel].is-dragging button {
+  pointer-events: none;
+}
+
+.gch-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.gch-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gch-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--gold) 28%, transparent);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, transform 0.2s ease;
+}
+
+.gch-carousel-dot:hover {
+  background: color-mix(in oklab, var(--gold) 65%, transparent);
+  transform: scale(1.15);
+}
+
+.gch-carousel-dot.is-active {
+  width: 26px;
+  background: var(--gradient-gold);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--gold) 45%, transparent);
+}
+
+.gch-carousel-progress {
+  width: 64px;
+  height: 3px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--gold) 18%, transparent);
+  overflow: hidden;
+}
+
+.gch-carousel-progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: var(--gradient-gold);
+  transition: width 0.35s ease;
+}
+
+/* Luxury image hover sheen sweep */
+.group:has(img) .relative.overflow-hidden::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 232, 165, 0.16) 46%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 232, 165, 0.16) 54%,
+    transparent 80%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:has(img):hover .relative.overflow-hidden::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+/* Scroll-triggered reveal animations */
+.gch-reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.gch-reveal.gch-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Form validation feedback */
+.gch-field-error {
+  border-color: var(--destructive) !important;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--destructive) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .animate-glow,
+  .animate-fade-up,
+  .animate-insta-pulse {
+    animation: none !important;
+  }
+  .gch-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .group:has(img) .relative.overflow-hidden::after {
+    display: none;
+  }
+}
